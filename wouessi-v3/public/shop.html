@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lead Marketplace — Wouessi Prospects™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0a0908;--ink2:#3d3a37;--ink3:#7a7470;--paper:#faf9f7;--paper2:#f2f0ec;--paper3:#e8e4de;--accent:#c8440a;--green:#1a6b3a;--blue:#1a4a8a;--r:10px}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+a{color:inherit;text-decoration:none}
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(250,249,247,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--paper3);padding:0 5%}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:'Instrument Serif',serif;font-size:18px}
+.logo span{color:var(--accent)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s;font-family:inherit}
+.btn-ghost{background:transparent;border:1px solid var(--paper3);color:var(--ink2)}
+.btn-ghost:hover{background:var(--paper2);border-color:var(--ink3)}
+.btn-primary{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+.btn-primary:hover{background:#2a2825}
+.btn-accent{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.btn-accent:hover{background:#b33a08}
+.btn-lg{padding:13px 24px;font-size:14px;border-radius:10px}
+/* HERO */
+.shop-hero{background:var(--ink);padding:56px 5% 48px;text-align:center}
+.shop-hero h1{font-family:'Instrument Serif',serif;font-size:clamp(32px,5vw,52px);color:#fff;letter-spacing:-1px;margin-bottom:12px}
+.shop-hero p{font-size:16px;color:rgba(255,255,255,0.55);max-width:520px;margin:0 auto 32px;line-height:1.7}
+.hero-stats{display:flex;gap:32px;justify-content:center;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Instrument Serif',serif;font-size:28px;color:#fff;letter-spacing:-0.5px}
+.hero-stat-label{font-size:12px;color:rgba(255,255,255,0.35);margin-top:2px}
+/* PACKS */
+.packs-section{padding:48px 5%}
+.section-max{max-width:1400px;margin:0 auto}
+.section-label{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:20px}
+.packs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:48px}
+.pack-card{background:#fff;border:1px solid var(--paper3);border-radius:14px;padding:24px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.pack-card:hover{border-color:var(--ink3);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.07)}
+.pack-card.selected{border:2px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,0.1)}
+.pack-badge{position:absolute;top:16px;right:16px;padding:3px 10px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.badge-popular{background:#fef3ee;color:var(--accent)}
+.badge-value{background:#f0fdf4;color:var(--green)}
+.badge-aplus{background:#eff6ff;color:var(--blue)}
+.pack-count{font-size:13px;color:var(--ink3);margin-bottom:8px}
+.pack-name{font-family:'Instrument Serif',serif;font-size:26px;color:var(--ink);letter-spacing:-0.5px;margin-bottom:4px}
+.pack-price{font-size:13px;color:var(--ink3);margin-bottom:20px}
+.pack-price strong{font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-0.5px}
+.pack-meta{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.pack-meta-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
+.pack-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.pack-select-btn{width:100%;text-align:center;padding:10px;background:var(--paper2);border:1px solid var(--paper3);border-radius:8px;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .15s}
+.pack-select-btn:hover,.pack-card.selected .pack-select-btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* FILTERS */
+.filters-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.filter-group{display:flex;gap:6px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:100px;font-size:12px;font-weight:500;border:1px solid var(--paper3);background:#fff;color:var(--ink2);cursor:pointer;transition:all .15s}
+.filter-btn:hover{border-color:var(--ink3);color:var(--ink)}
+.filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filter-sep{width:1px;height:24px;background:var(--paper3)}
+.search-wrap{flex:1;max-width:280px;position:relative}
+.search-wrap input{width:100%;padding:8px 12px 8px 34px;border:1px solid var(--paper3);border-radius:8px;font-size:13px;font-family:inherit;background:#fff;color:var(--ink);outline:none}
+.search-wrap input:focus{border-color:var(--ink3)}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--ink3);pointer-events:none}
+/* LEADS GRID */
+.leads-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.lead-card{background:#fff;border:1px solid var(--paper3);border-radius:12px;padding:20px;transition:border-color .15s}
+.lead-card:hover{border-color:var(--ink3)}
+.lead-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.lead-biz{font-weight:600;font-size:14px;color:var(--ink);margin-bottom:2px}
+.lead-cat{font-size:12px;color:var(--ink3)}
+.tier-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;flex-shrink:0}
+.tier-APLUS{background:#dcfce7;color:#15803d}
+.tier-A{background:#dbeafe;color:#1d4ed8}
+.tier-B{background:#fef9c3;color:#854d0e}
+.tier-C{background:#f3f4f6;color:#6b7280}
+.wps-row{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.wps-track{flex:1;height:5px;background:var(--paper2);border-radius:100px;overflow:hidden}
+.wps-fill{height:100%;border-radius:100px;transition:width 0.6s ease}
+.wps-fill.aplus{background:linear-gradient(90deg,#22c55e,#16a34a)}
+.wps-fill.a{background:linear-gradient(90deg,#60a5fa,#2563eb)}
+.wps-fill.b{background:linear-gradient(90deg,#fbbf24,#d97706)}
+.wps-fill.c{background:#d1d5db}
+.wps-num{font-size:12px;font-weight:600;color:var(--ink);min-width:24px;text-align:right}
+.lead-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.lead-meta-item{background:var(--paper);border-radius:6px;padding:8px 10px}
+.lead-meta-label{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px}
+.lead-meta-val{font-size:13px;font-weight:500;color:var(--ink)}
+.lead-finding{font-size:11px;color:var(--ink2);background:var(--paper);border-radius:6px;padding:7px 10px;margin-bottom:10px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lead-footer{display:flex;align-items:center;justify-content:space-between}
+.lead-price{font-size:13px;font-weight:600;color:var(--ink)}
+.lead-location{font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:4px}
+/* CART OVERLAY */
+.cart-bar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);border-radius:14px;padding:16px 24px;display:flex;align-items:center;gap:16px;box-shadow:0 8px 40px rgba(0,0,0,0.25);z-index:200;transition:all .3s;opacity:0;pointer-events:none;white-space:nowrap}
+.cart-bar.visible{opacity:1;pointer-events:auto}
+.cart-info{color:#fff;font-size:14px;font-weight:500}
+.cart-info span{color:rgba(255,255,255,0.5);font-weight:400;margin-left:4px}
+/* CHECKOUT MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:300;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.modal{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:32px;max-height:90vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s}
+.overlay.open .modal{transform:translateY(0)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.modal-header h2{font-family:'Instrument Serif',serif;font-size:24px;letter-spacing:-0.5px}
+.modal-close{width:32px;height:32px;border-radius:50%;background:var(--paper2);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink2);font-size:18px}
+.order-summary{background:var(--paper2);border-radius:10px;padding:16px;margin-bottom:20px}
+.order-line{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
+.order-line.total{font-weight:600;font-size:15px;border-top:1px solid var(--paper3);margin-top:8px;padding-top:12px}
+.form-group{margin-bottom:16px}
+label{display:block;font-size:12px;font-weight:500;color:var(--ink2);margin-bottom:5px}
+input{width:100%;padding:10px 12px;border:1px solid var(--paper3);border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);outline:none}
+input:focus{border-color:var(--ink3)}
+.payment-methods{display:flex;gap:8px;margin-bottom:20px}
+.payment-opt{flex:1;padding:10px 8px;border:1px solid var(--paper3);border-radius:8px;text-align:center;cursor:pointer;font-size:13px;font-weight:500;color:var(--ink2);transition:all .15s}
+.payment-opt:hover{border-color:var(--ink3)}
+.payment-opt.selected{border-color:var(--ink);background:var(--paper);color:var(--ink)}
+.secure-note{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink3);margin-top:12px;justify-content:center}
+/* LOADING */
+.skeleton{background:linear-gradient(90deg,var(--paper2) 25%,var(--paper3) 50%,var(--paper2) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:8px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skeleton-card{height:260px;border-radius:12px}
+/* EMPTY */
+.empty-leads{text-align:center;padding:80px 20px;color:var(--ink3)}
+.empty-leads h3{font-size:18px;font-weight:500;margin-bottom:8px;color:var(--ink2)}
+/* PAGINATION */
+.pagination{display:flex;justify-content:center;gap:8px;margin-top:32px}
+.page-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--paper3);background:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink2)}
+.page-btn:hover{background:var(--paper2)}
+.page-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:768px){
+  .packs-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:20px}
+}
+@media(max-width:500px){
+  .packs-grid{grid-template-columns:1fr}
+  .filters-bar{flex-direction:column;align-items:stretch}
+  .search-wrap{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">Wouessi <span>Prospects™</span></a>
+    <div class="nav-right">
+      <a href="/login" class="btn btn-ghost" id="nav-auth-btn">Log in</a>
+      <a href="/dashboard" class="btn btn-primary" id="nav-dashboard-btn" style="display:none">Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<div class="shop-hero">
+  <h1>Lead Marketplace</h1>
+  <p>Browse AI-scored, audit-ready leads. Choose a pack, pay once, download instantly.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num" id="hero-total">—</div><div class="hero-stat-label">Available leads</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">12</div><div class="hero-stat-label">Industries</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">87%</div><div class="hero-stat-label">A+ conversion rate</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">&lt;2min</div><div class="hero-stat-label">Delivery time</div></div>
+  </div>
+</div>
+
+<div class="packs-section">
+  <div class="section-max">
+
+    <!-- PACKS -->
+    <div class="section-label">Choose a pack</div>
+    <div class="packs-grid" id="packs-grid">
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters-bar">
+      <div class="filter-group" id="tier-filters">
+        <button class="filter-btn active" data-tier="">All tiers</button>
+        <button class="filter-btn" data-tier="APLUS">A+ &mdash; 87%+</button>
+        <button class="filter-btn" data-tier="A">A &mdash; 70-84%</button>
+        <button class="filter-btn" data-tier="B">B &mdash; 55-69%</button>
+        <button class="filter-btn" data-tier="C">C &mdash; &lt;55%</button>
+      </div>
+      <div class="filter-sep"></div>
+      <div class="filter-group" id="industry-filters">
+        <button class="filter-btn active" data-industry="">All industries</button>
+      </div>
+      <div class="search-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M10 10l2.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <input type="text" id="search-input" placeholder="Search city or business…">
+      </div>
+    </div>
+
+    <!-- LEADS -->
+    <div class="leads-grid" id="leads-grid">
+      ${Array(6).fill('<div class="skeleton skeleton-card"></div>').join('')}
+    </div>
+    <div id="pagination" class="pagination"></div>
+  </div>
+</div>
+
+<!-- CART BAR -->
+<div class="cart-bar" id="cart-bar">
+  <div class="cart-info">
+    <span id="cart-pack-name">Pro Pack</span>
+    <span id="cart-pack-sub">25 leads · $79</span>
+  </div>
+  <button class="btn btn-accent btn-lg" id="checkout-btn">Checkout →</button>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Complete order</h2>
+      <button class="modal-close" id="modal-close">×</button>
+    </div>
+    <div class="order-summary" id="order-summary"></div>
+    <div class="form-group">
+      <label>Your name</label>
+      <input type="text" id="checkout-name" placeholder="Alex Martin">
+    </div>
+    <div class="form-group">
+      <label>Email address (for delivery)</label>
+      <input type="email" id="checkout-email" placeholder="you@company.com">
+    </div>
+    <div class="payment-methods" id="payment-methods"></div>
+    <button class="btn btn-accent" style="width:100%;padding:14px;font-size:15px" id="pay-btn">Pay &amp; download instantly</button>
+    <div class="secure-note">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2" y="5" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M4 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Secure payment · Instant delivery · 5 downloads included
+    </div>
+  </div>
+</div>
+
+<script>
+let packs = [];
+let industries = [];
+let selectedPack = null;
+let currentTier = '';
+let currentIndustry = '';
+let currentPage = 1;
+let searchTimer;
+const LEADS_PER_PAGE = 12;
+
+// Check auth
+const token = localStorage.getItem('wp_token');
+if (token) {
+  document.getElementById('nav-auth-btn').style.display = 'none';
+  document.getElementById('nav-dashboard-btn').style.display = 'inline-flex';
+}
+
+// ── Load packs ─────────────────────────────────────────────────────────────────
+async function loadPacks() {
+  const data = await fetch('/api/packs').then(r => r.json());
+  packs = data;
+  const BADGE = { pro: 'popular', agency: 'value', premium: 'aplus' };
+  const BADGE_LABEL = { popular: 'Most Popular', value: 'Best Value', aplus: 'A+ Only' };
+  const DOT_COLORS = { APLUS: '#22c55e', A: '#60a5fa', B: '#fbbf24', C: '#9ca3af' };
+
+  document.getElementById('packs-grid').innerHTML = packs.map((p, i) => {
+    const badgeKey = BADGE[p.slug] || '';
+    const badgeLabel = BADGE_LABEL[badgeKey] || '';
+    return `<div class="pack-card" id="pack-${p.slug}" onclick="selectPack('${p.slug}')">
+      ${badgeLabel ? `<div class="pack-badge badge-${badgeKey}">${badgeLabel}</div>` : ''}
+      <div class="pack-count">${p.leadCount} leads</div>
+      <div class="pack-name">${p.name}</div>
+      <div class="pack-price"><strong>$${p.price}</strong> one-time</div>
+      <div class="pack-meta">
+        <div class="pack-meta-row"><span class="pack-dot" style="background:${DOT_COLORS[p.minTier]}"></span>Min tier: ${p.minTier === 'APLUS' ? 'A+' : p.minTier}</div>
+        ${p.aplusPct > 0 ? `<div class="pack-meta-row"><span class="pack-dot" style="background:#22c55e"></span>${p.aplusPct}% A+ guaranteed</div>` : ''}
+        <div class="pack-meta-row"><span class="pack-dot" style="background:#6b7280"></span>$${(p.price / p.leadCount).toFixed(2)}/lead</div>
+      </div>
+      <div class="pack-select-btn">Select ${p.name}</div>
+    </div>`;
+  }).join('');
+}
+
+function selectPack(slug) {
+  selectedPack = packs.find(p => p.slug === slug);
+  document.querySelectorAll('.pack-card').forEach(el => el.classList.remove('selected'));
+  document.getElementById(`pack-${slug}`)?.classList.add('selected');
+  document.getElementById('cart-pack-name').textContent = selectedPack.name + ' Pack';
+  document.getElementById('cart-pack-sub').textContent = `${selectedPack.leadCount} leads · $${selectedPack.price}`;
+  document.getElementById('cart-bar').classList.add('visible');
+}
+
+// ── Load industries ────────────────────────────────────────────────────────────
+async function loadIndustries() {
+  const data = await fetch('/api/industries').then(r => r.json());
+  industries = data;
+  const LABELS = { dental:'Dental', medical:'Medical', legal:'Legal', finance:'Finance', realestate:'Real Estate', hospitality:'Hospitality', beauty:'Beauty', fitness:'Fitness', trades:'Trades', auto:'Auto', events:'Events', other:'Other' };
+  const container = document.getElementById('industry-filters');
+  const existing = container.querySelector('[data-industry=""]');
+  data.slice(0, 8).forEach(ind => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.dataset.industry = ind.industry;
+    btn.textContent = `${LABELS[ind.industry] || ind.industry} (${ind.count})`;
+    container.appendChild(btn);
+  });
+  container.querySelectorAll('[data-industry]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      container.querySelectorAll('[data-industry]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentIndustry = btn.dataset.industry;
+      currentPage = 1;
+      loadLeads();
+    });
+  });
+}
+
+// ── Load leads ─────────────────────────────────────────────────────────────────
+async function loadLeads() {
+  const city = document.getElementById('search-input').value.trim();
+  const params = new URLSearchParams({ page: currentPage, limit: LEADS_PER_PAGE });
+  if (currentTier) params.set('tier', currentTier);
+  if (currentIndustry) params.set('industry', currentIndustry);
+  if (city) params.set('city', city);
+
+  document.getElementById('leads-grid').innerHTML = Array(6).fill('<div class="skeleton skeleton-card"></div>').join('');
+
+  const data = await fetch(`/api/leads/preview?${params}`).then(r => r.json());
+  document.getElementById('hero-total').textContent = data.total.toLocaleString();
+  renderLeads(data.leads);
+  renderPagination(data.pages, data.page);
+}
+
+const TIER_CLASS = { APLUS: 'aplus', A: 'a', B: 'b', C: 'c' };
+const TIER_LABEL = { APLUS: 'A+', A: 'A', B: 'B', C: 'C' };
+
+function renderLeads(leads) {
+  const grid = document.getElementById('leads-grid');
+  if (!leads.length) {
+    grid.innerHTML = `<div class="empty-leads" style="grid-column:1/-1">
+      <h3>No leads match these filters</h3>
+      <p>Try removing some filters or broadening your search.</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = leads.map(l => {
+    const tc = TIER_CLASS[l.tier];
+    const tl = TIER_LABEL[l.tier];
+    const finding = l.auditFindings?.[0] || 'Strong prospect signal detected';
+    return `<div class="lead-card">
+      <div class="lead-card-header">
+        <div>
+          <div class="lead-biz">${l.businessName}</div>
+          <div class="lead-cat">${l.category}</div>
+        </div>
+        <div class="tier-pill tier-${l.tier}">${tl}</div>
+      </div>
+      <div class="wps-row">
+        <div style="font-size:11px;color:var(--ink3)">WPS</div>
+        <div class="wps-track"><div class="wps-fill ${tc}" style="width:${l.wps}%"></div></div>
+        <div class="wps-num">${l.wps}</div>
+      </div>
+      <div class="lead-meta">
+        <div class="lead-meta-item">
+          <div class="lead-meta-label">Rating</div>
+          <div class="lead-meta-val">★ ${l.rating}</div>
+        </div>
+        <div class="lead-meta-item">
+          <div class="lead-meta-label">Reviews</div>
+          <div class="lead-meta-val">${l.reviewCount}</div>
+        </div>
+        <div class="lead-meta-item">
+          <div class="lead-meta-label">Conv. rate</div>
+          <div class="lead-meta-val">${l.conversionPct}%</div>
+        </div>
+        <div class="lead-meta-item">
+          <div class="lead-meta-label">Price</div>
+          <div class="lead-meta-val">$${l.pricePerLead}</div>
+        </div>
+      </div>
+      <div class="lead-finding">${finding}</div>
+      <div class="lead-footer">
+        <div class="lead-price">$${l.pricePerLead}/lead</div>
+        <div class="lead-location">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1C3.57 1 2 2.57 2 4.5c0 2.7 3.5 5.5 3.5 5.5S9 7.2 9 4.5C9 2.57 7.43 1 5.5 1z" stroke="currentColor" stroke-width="1.1"/><circle cx="5.5" cy="4.5" r="1" fill="currentColor"/></svg>
+          ${l.city}, ${l.country}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderPagination(pages, current) {
+  const container = document.getElementById('pagination');
+  if (pages <= 1) { container.innerHTML = ''; return; }
+  let html = '';
+  for (let i = 1; i <= Math.min(pages, 8); i++) {
+    html += `<button class="page-btn ${i === current ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+  }
+  container.innerHTML = html;
+}
+
+function goPage(p) { currentPage = p; loadLeads(); window.scrollTo({ top: 600, behavior: 'smooth' }); }
+
+// ── Tier filters ───────────────────────────────────────────────────────────────
+document.getElementById('tier-filters').addEventListener('click', e => {
+  const btn = e.target.closest('[data-tier]');
+  if (!btn) return;
+  document.querySelectorAll('[data-tier]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentTier = btn.dataset.tier;
+  currentPage = 1;
+  loadLeads();
+});
+
+document.getElementById('search-input').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { currentPage = 1; loadLeads(); }, 400);
+});
+
+// ── Checkout ───────────────────────────────────────────────────────────────────
+document.getElementById('checkout-btn').addEventListener('click', openCheckout);
+document.getElementById('modal-close').addEventListener('click', closeCheckout);
+document.getElementById('overlay').addEventListener('click', e => { if (e.target === document.getElementById('overlay')) closeCheckout(); });
+
+function openCheckout() {
+  if (!selectedPack) return;
+  document.getElementById('order-summary').innerHTML = `
+    <div class="order-line"><span>${selectedPack.name} Pack</span><span>${selectedPack.leadCount} leads</span></div>
+    <div class="order-line"><span>Price per lead</span><span>$${(selectedPack.price / selectedPack.leadCount).toFixed(2)}</span></div>
+    <div class="order-line total"><span>Total</span><span>$${selectedPack.price}</span></div>`;
+
+  // Payment methods
+  const methods = [{ key: 'stripe', label: '💳 Card' }];
+  if (location.hostname !== 'localhost') methods.push({ key: 'paypal', label: 'PayPal' });
+  document.getElementById('payment-methods').innerHTML = methods.map((m, i) =>
+    `<div class="payment-opt ${i === 0 ? 'selected' : ''}" data-provider="${m.key}">${m.label}</div>`
+  ).join('');
+  document.querySelectorAll('.payment-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.payment-opt').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+
+  // Pre-fill from localStorage
+  const user = JSON.parse(localStorage.getItem('wp_user') || '{}');
+  if (user.email) document.getElementById('checkout-email').value = user.email;
+  if (user.name) document.getElementById('checkout-name').value = user.name;
+
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeCheckout() { document.getElementById('overlay').classList.remove('open'); }
+
+document.getElementById('pay-btn').addEventListener('click', async () => {
+  const email = document.getElementById('checkout-email').value.trim();
+  const name = document.getElementById('checkout-name').value.trim();
+  const provider = document.querySelector('.payment-opt.selected')?.dataset.provider || 'stripe';
+
+  if (!email) { document.getElementById('checkout-email').focus(); return; }
+
+  const btn = document.getElementById('pay-btn');
+  btn.disabled = true;
+  btn.textContent = 'Processing…';
+
+  try {
+    const res = await fetch('/api/checkout/initiate', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({ packSlug: selectedPack.slug, email, name, provider }),
+    });
+    const data = await res.json();
+    if (data.redirectUrl) window.location.href = data.redirectUrl;
+    else alert('Order created. Payment confirmation required.');
+  } catch {
+    alert('Payment failed. Please try again.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Pay & download instantly';
+  }
+});
+
+// ── Init ───────────────────────────────────────────────────────────────────────
+Promise.all([loadPacks(), loadIndustries(), loadLeads()]);
+</script>
+</body>
+</html>

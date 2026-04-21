@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order confirmed — Wouessi Prospects™</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#faf9f7;color:#0a0908;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:#fff;border:1px solid #e8e4de;border-radius:20px;padding:48px;max-width:480px;width:100%;text-align:center}
+.icon{width:64px;height:64px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:28px}
+h1{font-family:'Instrument Serif',serif;font-size:32px;letter-spacing:-0.8px;margin-bottom:10px}
+p{font-size:15px;color:#7a7470;line-height:1.7;margin-bottom:24px}
+.order-id{background:#f2f0ec;border-radius:8px;padding:12px 16px;font-size:13px;color:#3d3a37;margin-bottom:28px}
+.order-id code{font-family:monospace;font-size:12px;color:#7a7470}
+.actions{display:flex;flex-direction:column;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;border:none;font-family:inherit;text-decoration:none;transition:all .15s}
+.btn-accent{background:#c8440a;color:#fff}
+.btn-accent:hover{background:#b33a08}
+.btn-ghost{background:transparent;border:1px solid #e8e4de;color:#3d3a37}
+.btn-ghost:hover{background:#f2f0ec}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 12px;border-radius:100px;margin-bottom:8px}
+.status.processing{background:#fef9c3;color:#854d0e}
+.status.delivered{background:#f0fdf4;color:#15803d}
+.countdown{font-size:12px;color:#9ca3af;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="icon" id="status-icon">⏳</div>
+  <div class="status processing" id="status-badge">Processing payment…</div>
+  <h1 id="card-title">Hang on a second</h1>
+  <p id="card-desc">We're confirming your payment and preparing your leads. This usually takes less than 30 seconds.</p>
+  <div class="order-id" id="order-block" style="display:none">
+    Order ID: <code id="order-id-display"></code>
+  </div>
+  <div class="actions" id="actions" style="display:none">
+    <a href="#" class="btn btn-accent" id="download-btn">↓ Download leads (Excel)</a>
+    <a href="#" class="btn btn-ghost" id="download-csv-btn">↓ Download CSV</a>
+    <a href="/shop" class="btn btn-ghost">Browse more leads</a>
+  </div>
+  <div class="countdown" id="countdown">Checking status…</div>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const orderId = params.get('order');
+let polls = 0;
+const MAX_POLLS = 24; // 2 min
+
+if (!orderId) {
+  document.getElementById('card-title').textContent = 'Order confirmed';
+  document.getElementById('card-desc').textContent = 'Thank you for your purchase. Check your email for your download link.';
+  document.getElementById('status-icon').textContent = '✓';
+  document.getElementById('status-badge').className = 'status delivered';
+  document.getElementById('status-badge').textContent = 'Confirmed';
+  document.getElementById('countdown').textContent = '';
+} else {
+  document.getElementById('order-id-display').textContent = orderId;
+  document.getElementById('order-block').style.display = 'block';
+  pollStatus();
+}
+
+async function pollStatus() {
+  try {
+    const res = await fetch(`/api/order/${orderId}/status`);
+    const data = await res.json();
+
+    if (data.status === 'DELIVERED') {
+      setDelivered(data);
+    } else if (data.status === 'FAILED') {
+      setFailed();
+    } else {
+      polls++;
+      if (polls < MAX_POLLS) {
+        document.getElementById('countdown').textContent = `Checking again in 5s… (attempt ${polls}/${MAX_POLLS})`;
+        setTimeout(pollStatus, 5000);
+      } else {
+        document.getElementById('countdown').textContent = 'Taking longer than expected. Check your email or contact support.';
+      }
+    }
+  } catch {
+    setTimeout(pollStatus, 8000);
+  }
+}
+
+function setDelivered(data) {
+  document.getElementById('status-icon').textContent = '✓';
+  document.getElementById('status-icon').style.background = '#f0fdf4';
+  document.getElementById('status-badge').className = 'status delivered';
+  document.getElementById('status-badge').textContent = 'Delivered';
+  document.getElementById('card-title').textContent = 'Your leads are ready';
+  document.getElementById('card-desc').textContent = 'Your order has been fulfilled. Download your leads below — a copy has also been sent to your email.';
+  document.getElementById('countdown').textContent = '';
+
+  if (data.downloadToken) {
+    document.getElementById('download-btn').href = `/api/download/${data.downloadToken}`;
+    document.getElementById('download-csv-btn').href = `/api/download/${data.downloadToken}?format=csv`;
+    document.getElementById('actions').style.display = 'flex';
+  }
+}
+
+function setFailed() {
+  document.getElementById('status-icon').textContent = '✕';
+  document.getElementById('status-icon').style.background = '#fee2e2';
+  document.getElementById('status-badge').className = 'status';
+  document.getElementById('status-badge').style.background = '#fee2e2';
+  document.getElementById('status-badge').style.color = '#dc2626';
+  document.getElementById('status-badge').textContent = 'Payment failed';
+  document.getElementById('card-title').textContent = 'Payment not completed';
+  document.getElementById('card-desc').textContent = 'Your payment could not be processed. No charges were made. Please try again.';
+  document.getElementById('actions').innerHTML = '<a href="/shop" class="btn btn-accent">Try again</a>';
+  document.getElementById('actions').style.display = 'flex';
+  document.getElementById('countdown').textContent = '';
+}
+</script>
+</body>
+</html>

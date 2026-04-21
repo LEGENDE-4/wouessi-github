@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Wouessi Prospects™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0a0908;--ink2:#3d3a37;--ink3:#7a7470;--paper:#faf9f7;--paper2:#f2f0ec;--paper3:#e8e4de;--accent:#c8440a;--green:#1a6b3a;--blue:#1a4a8a;--r:8px;--sidebar:220px}
+body{font-family:'DM Sans',sans-serif;background:var(--paper2);color:var(--ink);display:grid;grid-template-columns:var(--sidebar) 1fr;min-height:100vh;font-size:14px}
+a{color:inherit;text-decoration:none}
+/* SIDEBAR */
+.sidebar{background:#111;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar-brand{padding:20px 16px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.sidebar-brand .logo{font-family:'Instrument Serif',serif;font-size:16px;color:#fff}
+.sidebar-brand .logo span{color:var(--accent)}
+.sidebar-brand .admin-tag{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-top:2px}
+.sidebar-nav{flex:1;padding:12px 8px}
+.nav-group{margin-bottom:4px}
+.nav-group-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.25);padding:8px 10px 4px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:6px;font-size:12px;font-weight:500;color:rgba(255,255,255,0.55);cursor:pointer;transition:all .12s;user-select:none}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.85)}
+.nav-item.active{background:rgba(255,255,255,0.1);color:#fff}
+.nav-item svg{width:13px;height:13px;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:10px;font-weight:600;padding:1px 6px;border-radius:10px}
+.sidebar-footer{padding:14px 16px;border-top:1px solid rgba(255,255,255,0.07);display:flex;gap:8px}
+/* TOPBAR */
+.topbar{background:var(--paper);border-bottom:1px solid var(--paper3);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.page-title{font-size:14px;font-weight:600}
+.topbar-right{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:var(--r);font-size:12px;font-weight:500;cursor:pointer;border:none;transition:all .12s;font-family:inherit}
+.btn-ghost{background:transparent;border:1px solid var(--paper3);color:var(--ink2)}
+.btn-ghost:hover{background:var(--paper2)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:#2a2825}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#b33a08}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#145830}
+.btn-sm{padding:5px 10px;font-size:11px}
+/* MAIN */
+main{overflow-y:auto;min-height:100vh}
+.content{padding:24px}
+/* STATS CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat-card{background:#fff;border:1px solid var(--paper3);border-radius:10px;padding:16px}
+.stat-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);margin-bottom:8px}
+.stat-value{font-family:'Instrument Serif',serif;font-size:32px;letter-spacing:-1px;line-height:1;color:var(--ink)}
+.stat-sub{font-size:11px;color:var(--ink3);margin-top:4px}
+/* TIER BAR */
+.tier-bar{display:flex;height:6px;border-radius:100px;overflow:hidden;margin-top:8px}
+.tier-seg{transition:width .6s}
+/* TABLES */
+.section-card{background:#fff;border:1px solid var(--paper3);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.section-header{padding:14px 20px;border-bottom:1px solid var(--paper3);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.section-header h2{font-size:14px;font-weight:600}
+.section-header .header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);padding:10px 16px;text-align:left;background:var(--paper2);border-bottom:1px solid var(--paper3);white-space:nowrap}
+td{padding:11px 16px;font-size:12px;border-bottom:1px solid var(--paper3)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--paper)}
+.cell-bold{font-weight:600;color:var(--ink)}
+.cell-muted{color:var(--ink3)}
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;white-space:nowrap}
+.badge-aplus{background:#dcfce7;color:#15803d}
+.badge-a{background:#dbeafe;color:#1d4ed8}
+.badge-b{background:#fef9c3;color:#854d0e}
+.badge-c{background:#f3f4f6;color:#6b7280}
+.badge-delivered{background:#dcfce7;color:#15803d}
+.badge-pending{background:#fef9c3;color:#854d0e}
+.badge-paid{background:#dbeafe;color:#1d4ed8}
+.badge-failed{background:#fee2e2;color:#dc2626}
+.badge-refunded{background:#f3f4f6;color:#6b7280}
+.badge-available{background:#f0fdf4;color:#16a34a}
+.badge-sold{background:#f3f4f6;color:#9ca3af}
+.badge-admin{background:#ede9fe;color:#7c3aed}
+.badge-user{background:var(--paper2);color:var(--ink3)}
+.badge-pro{background:#fef3ee;color:var(--accent)}
+.badge-agency{background:#dcfce7;color:var(--green)}
+.badge-free{background:var(--paper2);color:var(--ink3)}
+/* FILTERS */
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filter-select{padding:6px 10px;border:1px solid var(--paper3);border-radius:var(--r);font-size:12px;font-family:inherit;background:#fff;color:var(--ink);outline:none;cursor:pointer}
+.search-input{padding:6px 10px;border:1px solid var(--paper3);border-radius:var(--r);font-size:12px;font-family:inherit;background:#fff;color:var(--ink);outline:none;width:200px}
+.search-input:focus,.filter-select:focus{border-color:var(--ink3)}
+/* EMPTY */
+.empty-row td{text-align:center;color:var(--ink3);padding:32px}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .15s}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{background:#fff;border-radius:12px;padding:28px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;transform:scale(.95);transition:transform .15s}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal h3{font-size:18px;font-weight:600;margin-bottom:20px}
+.form-group{margin-bottom:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:11px;font-weight:500;color:var(--ink2);margin-bottom:4px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--paper3);border-radius:var(--r);font-size:13px;font-family:inherit;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ink3)}
+textarea{resize:vertical;min-height:70px}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+/* AUTH */
+.auth-screen{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--paper)}
+.auth-card{background:#fff;border:1px solid var(--paper3);border-radius:16px;padding:36px;width:380px}
+.auth-card h1{font-family:'Instrument Serif',serif;font-size:28px;margin-bottom:6px}
+.auth-card p{font-size:13px;color:var(--ink3);margin-bottom:24px}
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;z-index:999;opacity:0;transform:translateY(8px);transition:all .2s}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.success{background:var(--green)}
+.toast.error{background:#dc2626}
+/* LOADING */
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* PAGINATION */
+.pager{display:flex;align-items:center;gap:6px;padding:12px 16px;border-top:1px solid var(--paper3)}
+.pager-btn{padding:4px 8px;border-radius:6px;border:1px solid var(--paper3);background:#fff;font-size:11px;cursor:pointer;color:var(--ink2)}
+.pager-btn:hover{background:var(--paper2)}
+.pager-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pager-info{font-size:11px;color:var(--ink3);margin-left:auto}
+@media(max-width:900px){
+  body{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div class="auth-screen" id="auth-screen">
+  <div class="auth-card">
+    <h1>Admin access</h1>
+    <p>Enter your admin key to continue</p>
+    <div class="form-group">
+      <label>Admin key</label>
+      <input type="password" id="admin-key-input" placeholder="••••••••••" autofocus>
+    </div>
+    <button class="btn btn-primary" style="width:100%;padding:10px" id="admin-login-btn">Continue →</button>
+    <p id="auth-error" style="color:#dc2626;font-size:12px;margin-top:10px;display:none">Invalid admin key</p>
+  </div>
+</div>
+
+<!-- ADMIN APP (hidden until authed) -->
+<div id="admin-app" style="display:contents;display:none">
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="logo">Wouessi <span>Prospects™</span></div>
+    <div class="admin-tag">Admin Console</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-label">Overview</div>
+      <div class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 13 13" fill="none"><rect x=".7" y=".7" width="4.6" height="4.6" rx=".8" stroke="currentColor" stroke-width="1.1"/><rect x="7.7" y=".7" width="4.6" height="4.6" rx=".8" stroke="currentColor" stroke-width="1.1"/><rect x=".7" y="7.7" width="4.6" height="4.6" rx=".8" stroke="currentColor" stroke-width="1.1"/><rect x="7.7" y="7.7" width="4.6" height="4.6" rx=".8" stroke="currentColor" stroke-width="1.1"/></svg>
+        Dashboard
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Data</div>
+      <div class="nav-item" data-view="leads">
+        <svg viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.1"/><path d="M1.5 11.5c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+        Leads
+      </div>
+      <div class="nav-item" data-view="orders">
+        <svg viewBox="0 0 13 13" fill="none"><rect x=".7" y="1.7" width="11.6" height="9.6" rx="1.1" stroke="currentColor" stroke-width="1.1"/><path d="M3 5h7M3 7.5h4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+        Orders
+      </div>
+      <div class="nav-item" data-view="users">
+        <svg viewBox="0 0 13 13" fill="none"><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.1"/><circle cx="9" cy="4" r="2" stroke="currentColor" stroke-width="1.1"/><path d="M.5 11c0-1.93 1.57-3.5 3.5-3.5M8 11c0-1.93 1.57-3.5 3.5-3.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+        Users
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Tools</div>
+      <div class="nav-item" data-view="export">
+        <svg viewBox="0 0 13 13" fill="none"><path d="M6.5 1v8M4 7l2.5 2.5L9 7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 9.5v2h10v-2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+        Export
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="/shop" class="btn btn-ghost btn-sm" style="flex:1;justify-content:center">Shop</a>
+    <button class="btn btn-ghost btn-sm" id="admin-logout">Exit</button>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div class="page-title" id="page-title">Dashboard</div>
+    <div class="topbar-right" id="topbar-actions"></div>
+  </div>
+  <div class="content" id="main-content">
+    <div style="color:var(--ink3);text-align:center;padding:40px">Loading…</div>
+  </div>
+</main>
+
+</div><!-- admin-app -->
+
+<!-- ADD LEAD MODAL -->
+<div class="modal-overlay" id="lead-modal">
+  <div class="modal">
+    <h3 id="lead-modal-title">Add Lead</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Business name *</label><input type="text" id="lf-name"></div>
+      <div class="form-group"><label>Category *</label><input type="text" id="lf-cat" placeholder="dental clinic, restaurant…"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>City *</label><input type="text" id="lf-city"></div>
+      <div class="form-group"><label>Country</label><input type="text" id="lf-country" value="CA"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Phone</label><input type="text" id="lf-phone"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="lf-email"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Rating (0-5)</label><input type="number" id="lf-rating" min="0" max="5" step="0.1" value="4.5"></div>
+      <div class="form-group"><label>Review count</label><input type="number" id="lf-reviews" value="50"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Recent reviews (30d)</label><input type="number" id="lf-recent" value="8"></div>
+      <div class="form-group"><label>Photo count</label><input type="number" id="lf-photos" value="10"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px"><input type="checkbox" id="lf-hasPhone" checked> Has phone</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px"><input type="checkbox" id="lf-hasEmail" checked> Has email</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px"><input type="checkbox" id="lf-hasWA"> Has WhatsApp</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px"><input type="checkbox" id="lf-siteGM"> Site on GMaps</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px"><input type="checkbox" id="lf-siteExt"> Site found ext.</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px"><input type="checkbox" id="lf-poorSite"> Poor website</label>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px"><input type="checkbox" id="lf-competitors" checked> Competitors have sites</label>
+    </div>
+    <div class="form-group"><label>Status</label>
+      <select id="lf-status"><option value="AVAILABLE">Available</option><option value="ARCHIVED">Archived</option></select>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeLeadModal()">Cancel</button>
+      <button class="btn btn-primary" id="lead-save-btn">Save lead</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let adminKey = '';
+let currentView = 'dashboard';
+let leadsPage = 1;
+let ordersPage = 1;
+let usersPage = 1;
+let leadsFilter = {};
+let editingLeadId = null;
+
+// ── Auth ───────────────────────────────────────────────────────────────────────
+const stored = sessionStorage.getItem('wp_admin_key');
+if (stored) { adminKey = stored; showAdminApp(); }
+
+document.getElementById('admin-login-btn').addEventListener('click', checkAdminKey);
+document.getElementById('admin-key-input').addEventListener('keydown', e => { if (e.key === 'Enter') checkAdminKey(); });
+
+async function checkAdminKey() {
+  const key = document.getElementById('admin-key-input').value.trim();
+  const res = await fetch('/api/admin/stats', { headers: { 'x-admin-key': key } });
+  if (res.ok) {
+    adminKey = key;
+    sessionStorage.setItem('wp_admin_key', key);
+    showAdminApp();
+  } else {
+    document.getElementById('auth-error').style.display = 'block';
+  }
+}
+
+function showAdminApp() {
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('admin-app').style.display = 'contents';
+  loadView('dashboard');
+}
+
+document.getElementById('admin-logout').addEventListener('click', () => {
+  sessionStorage.removeItem('wp_admin_key');
+  location.reload();
+});
+
+// ── Navigation ─────────────────────────────────────────────────────────────────
+document.querySelectorAll('.nav-item[data-view]').forEach(el => {
+  el.addEventListener('click', () => loadView(el.dataset.view));
+});
+
+function setActiveNav(view) {
+  document.querySelectorAll('.nav-item[data-view]').forEach(el => {
+    el.classList.toggle('active', el.dataset.view === view);
+  });
+  const TITLES = { dashboard:'Dashboard', leads:'Leads', orders:'Orders', users:'Users', export:'Export' };
+  document.getElementById('page-title').textContent = TITLES[view] || view;
+}
+
+function loadView(view) {
+  currentView = view;
+  setActiveNav(view);
+  const actions = document.getElementById('topbar-actions');
+  actions.innerHTML = '';
+  const content = document.getElementById('main-content');
+  content.innerHTML = '<div style="color:var(--ink3);padding:20px">Loading…</div>';
+
+  if (view === 'dashboard') loadDashboard();
+  else if (view === 'leads') { actions.innerHTML = `<button class="btn btn-primary btn-sm" onclick="openLeadModal()">+ Add Lead</button>`; loadLeads(); }
+  else if (view === 'orders') loadOrders();
+  else if (view === 'users') loadUsers();
+  else if (view === 'export') loadExport();
+}
+
+// ── API Helper ─────────────────────────────────────────────────────────────────
+async function api(path, options = {}) {
+  const res = await fetch(`/api${path}`, {
+    ...options,
+    headers: { 'x-admin-key': adminKey, 'Content-Type': 'application/json', ...(options.headers || {}) },
+    body: options.body ? JSON.stringify(options.body) : undefined,
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────────────────────────
+async function loadDashboard() {
+  const stats = await api('/admin/stats');
+  const tierColors = { APLUS: '#22c55e', A: '#60a5fa', B: '#fbbf24', C: '#9ca3af' };
+  const total = Object.values(stats.tierDistribution).reduce((a, b) => a + b, 0) || 1;
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Leads</div>
+        <div class="stat-value">${stats.totalLeads.toLocaleString()}</div>
+        <div class="tier-bar">
+          ${['APLUS','A','B','C'].map(t => `<div class="tier-seg" style="width:${((stats.tierDistribution[t]||0)/total*100).toFixed(1)}%;background:${tierColors[t]}"></div>`).join('')}
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Orders (paid)</div>
+        <div class="stat-value">${stats.totalOrders}</div>
+        <div class="stat-sub">Fulfilled orders</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Revenue</div>
+        <div class="stat-value">$${stats.totalRevenue.toLocaleString('en', {maximumFractionDigits:0})}</div>
+        <div class="stat-sub">All time</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Tier Split</div>
+        <div class="stat-value" style="font-size:18px;line-height:1.6">
+          ${['APLUS','A','B','C'].map(t => `<span class="badge badge-${t.toLowerCase()}" style="margin-right:4px">${t==='APLUS'?'A+':t}: ${stats.tierDistribution[t]||0}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-header"><h2>Recent Orders</h2><button class="btn btn-ghost btn-sm" onclick="loadView('orders')">View all</button></div>
+      <div id="dashboard-orders"><div style="padding:20px;color:var(--ink3)">Loading…</div></div>
+    </div>`;
+
+  const orders = await api('/admin/orders?limit=8');
+  document.getElementById('dashboard-orders').innerHTML = renderOrdersTable(orders.orders);
+}
+
+// ── LEADS ─────────────────────────────────────────────────────────────────────
+async function loadLeads() {
+  const params = new URLSearchParams({ page: leadsPage, limit: 50, ...leadsFilter });
+  const data = await api(`/admin/leads?${params}`);
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="section-card">
+      <div class="section-header">
+        <h2>Leads <span class="cell-muted" style="font-weight:400">(${data.total})</span></h2>
+        <div class="header-actions">
+          <select class="filter-select" id="lead-tier-filter" onchange="applyLeadFilter()">
+            <option value="">All tiers</option>
+            <option value="APLUS">A+</option><option value="A">A</option><option value="B">B</option><option value="C">C</option>
+          </select>
+          <select class="filter-select" id="lead-status-filter" onchange="applyLeadFilter()">
+            <option value="">All status</option>
+            <option value="AVAILABLE">Available</option><option value="SOLD">Sold</option><option value="ARCHIVED">Archived</option>
+          </select>
+          <input class="search-input" id="lead-search" placeholder="Search name…" onkeyup="debounceLeadSearch(this.value)">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Business</th><th>Category</th><th>City</th><th>WPS</th><th>Tier</th><th>Conv%</th><th>$/Lead</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${data.leads.length ? data.leads.map(l => `
+              <tr>
+                <td class="cell-bold">${l.businessName}</td>
+                <td class="cell-muted">${l.category}</td>
+                <td class="cell-muted">${l.city}</td>
+                <td><strong>${l.wps}</strong></td>
+                <td><span class="badge badge-${l.tier.toLowerCase()}">${l.tier==='APLUS'?'A+':l.tier}</span></td>
+                <td>${l.conversionPct}%</td>
+                <td>$${l.pricePerLead}</td>
+                <td><span class="badge badge-${l.status.toLowerCase()}">${l.status}</span></td>
+                <td>
+                  <button class="btn btn-ghost btn-sm" onclick="rescore('${l.id}')">Rescore</button>
+                </td>
+              </tr>`).join('') : '<tr class="empty-row"><td colspan="9">No leads found</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+      ${renderPager(data.pages, leadsPage, 'leads')}
+    </div>`;
+
+  // Restore filter state
+  if (leadsFilter.tier) document.getElementById('lead-tier-filter').value = leadsFilter.tier;
+  if (leadsFilter.status) document.getElementById('lead-status-filter').value = leadsFilter.status;
+  if (leadsFilter.search) document.getElementById('lead-search').value = leadsFilter.search;
+}
+
+let searchTimer;
+function debounceLeadSearch(val) {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { leadsFilter.search = val || undefined; leadsPage = 1; loadLeads(); }, 350);
+}
+function applyLeadFilter() {
+  leadsFilter.tier = document.getElementById('lead-tier-filter').value || undefined;
+  leadsFilter.status = document.getElementById('lead-status-filter').value || undefined;
+  leadsPage = 1; loadLeads();
+}
+
+async function rescore(id) {
+  try {
+    await api(`/admin/leads/${id}/rescore`, { method: 'POST' });
+    toast('Lead rescored ✓', 'success');
+    loadLeads();
+  } catch { toast('Rescore failed', 'error'); }
+}
+
+// ── ORDERS ────────────────────────────────────────────────────────────────────
+async function loadOrders() {
+  const params = new URLSearchParams({ page: ordersPage, limit: 50 });
+  const data = await api(`/admin/orders?${params}`);
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="section-card">
+      <div class="section-header">
+        <h2>Orders <span class="cell-muted" style="font-weight:400">(${data.total})</span></h2>
+        <div class="header-actions">
+          <button class="btn btn-accent btn-sm" onclick="manualConfirmPrompt()">Manual Confirm</button>
+        </div>
+      </div>
+      <div class="table-wrap">${renderOrdersTable(data.orders)}</div>
+      ${renderPager(Math.ceil(data.total/50), ordersPage, 'orders')}
+    </div>`;
+}
+
+function renderOrdersTable(orders) {
+  if (!orders.length) return `<table><tr class="empty-row"><td colspan="8">No orders</td></tr></table>`;
+  return `<table>
+    <thead><tr><th>ID</th><th>Customer</th><th>Pack</th><th>Amount</th><th>Status</th><th>Date</th><th>Download</th><th>Actions</th></tr></thead>
+    <tbody>
+    ${orders.map(o => `<tr>
+      <td class="cell-muted" style="font-family:monospace">${o.id.slice(0,8)}</td>
+      <td>${o.user?.email || o.guestEmail || '—'}</td>
+      <td>${o.pack?.name || 'Custom'}</td>
+      <td class="cell-bold">$${o.amount}</td>
+      <td><span class="badge badge-${o.status.toLowerCase()}">${o.status}</span></td>
+      <td class="cell-muted">${new Date(o.createdAt).toLocaleDateString()}</td>
+      <td>${o.downloadToken ? `<a href="/api/download/${o.downloadToken}" style="color:var(--accent)">↓ xlsx</a>` : '—'}</td>
+      <td>${o.status!=='DELIVERED' ? `<button class="btn btn-green btn-sm" onclick="forceDeliver('${o.id}')">Deliver</button>` : ''}</td>
+    </tr>`).join('')}
+    </tbody></table>`;
+}
+
+async function forceDeliver(id) {
+  try {
+    await api(`/admin/orders/${id}/deliver`, { method: 'POST' });
+    toast('Order delivered ✓', 'success');
+    loadOrders();
+  } catch { toast('Delivery failed', 'error'); }
+}
+
+async function manualConfirmPrompt() {
+  const id = prompt('Enter Order ID to manually confirm:');
+  if (!id) return;
+  try {
+    await api('/admin/payments/manual-confirm', { method: 'POST', body: { orderId: id.trim() } });
+    toast('Order confirmed & delivered ✓', 'success');
+    loadOrders();
+  } catch { toast('Failed', 'error'); }
+}
+
+// ── USERS ─────────────────────────────────────────────────────────────────────
+async function loadUsers() {
+  const data = await api('/admin/users');
+  document.getElementById('main-content').innerHTML = `
+    <div class="section-card">
+      <div class="section-header"><h2>Users (${data.length})</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Email</th><th>Name</th><th>Plan</th><th>Role</th><th>Verified</th><th>Joined</th></tr></thead>
+          <tbody>
+          ${data.length ? data.map(u => `<tr>
+            <td class="cell-bold">${u.email}</td>
+            <td class="cell-muted">${u.name || '—'}</td>
+            <td><span class="badge badge-${u.plan.toLowerCase()}">${u.plan}</span></td>
+            <td><span class="badge badge-${u.role.toLowerCase()}">${u.role}</span></td>
+            <td>${u.emailVerified ? '✓' : '<span style="color:var(--ink3)">—</span>'}</td>
+            <td class="cell-muted">${new Date(u.createdAt).toLocaleDateString()}</td>
+          </tr>`).join('') : '<tr class="empty-row"><td colspan="6">No users yet</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+// ── EXPORT ────────────────────────────────────────────────────────────────────
+function loadExport() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="section-card">
+      <div class="section-header"><h2>Export Leads</h2></div>
+      <div style="padding:24px;display:flex;flex-direction:column;gap:20px;max-width:480px">
+        <div class="form-group">
+          <label>Tier filter</label>
+          <select id="exp-tier" class="filter-select" style="width:100%">
+            <option value="">All tiers</option>
+            <option value="APLUS">A+ only</option>
+            <option value="A">A only</option>
+            <option value="B">B only</option>
+            <option value="C">C only</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Industry filter</label>
+          <select id="exp-industry" class="filter-select" style="width:100%">
+            <option value="">All industries</option>
+            <option value="dental">Dental</option>
+            <option value="medical">Medical</option>
+            <option value="legal">Legal</option>
+            <option value="finance">Finance</option>
+            <option value="hospitality">Hospitality</option>
+            <option value="beauty">Beauty</option>
+            <option value="fitness">Fitness</option>
+            <option value="trades">Trades</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-primary" onclick="doExport('excel')">↓ Export Excel (.xlsx)</button>
+          <button class="btn btn-ghost" onclick="doExport('csv')">↓ Export CSV</button>
+        </div>
+        <p style="font-size:12px;color:var(--ink3)">Exports all matching leads with full contact info, scores, audit findings, and outreach hooks.</p>
+      </div>
+    </div>`;
+}
+
+function doExport(format) {
+  const tier = document.getElementById('exp-tier').value;
+  const industry = document.getElementById('exp-industry').value;
+  const params = new URLSearchParams({ format });
+  if (tier) params.set('tier', tier);
+  if (industry) params.set('industry', industry);
+  window.location.href = `/api/admin/export?${params}&adminKey=${encodeURIComponent(adminKey)}`;
+  // Note: admin key passed as query param for file download; alternatively use cookie
+  // For production, use a short-lived download token
+}
+
+// ── LEAD MODAL ─────────────────────────────────────────────────────────────────
+function openLeadModal(lead = null) {
+  editingLeadId = lead?.id || null;
+  document.getElementById('lead-modal-title').textContent = lead ? 'Edit Lead' : 'Add Lead';
+  if (lead) {
+    document.getElementById('lf-name').value = lead.businessName || '';
+    document.getElementById('lf-cat').value = lead.category || '';
+    document.getElementById('lf-city').value = lead.city || '';
+    document.getElementById('lf-country').value = lead.country || 'CA';
+    document.getElementById('lf-phone').value = lead.phone || '';
+    document.getElementById('lf-email').value = lead.email || '';
+    document.getElementById('lf-rating').value = lead.rating || 4.5;
+    document.getElementById('lf-reviews').value = lead.reviewCount || 50;
+    document.getElementById('lf-recent').value = lead.recentReviewCount || 8;
+    document.getElementById('lf-photos').value = lead.photoCount || 10;
+    document.getElementById('lf-hasPhone').checked = lead.hasPhone;
+    document.getElementById('lf-hasEmail').checked = lead.hasEmail;
+    document.getElementById('lf-hasWA').checked = lead.hasWhatsapp;
+    document.getElementById('lf-siteGM').checked = lead.websiteOnGoogleMaps;
+    document.getElementById('lf-siteExt').checked = lead.websiteFoundExternally;
+    document.getElementById('lf-poorSite').checked = lead.poorWebsite;
+    document.getElementById('lf-competitors').checked = lead.competitorsHaveWebsites;
+    document.getElementById('lf-status').value = lead.status || 'AVAILABLE';
+  }
+  document.getElementById('lead-modal').classList.add('open');
+}
+
+function closeLeadModal() {
+  document.getElementById('lead-modal').classList.remove('open');
+  editingLeadId = null;
+}
+
+document.getElementById('lead-save-btn').addEventListener('click', async () => {
+  const payload = {
+    businessName: document.getElementById('lf-name').value.trim(),
+    category: document.getElementById('lf-cat').value.trim(),
+    city: document.getElementById('lf-city').value.trim(),
+    country: document.getElementById('lf-country').value.trim() || 'CA',
+    phone: document.getElementById('lf-phone').value.trim() || null,
+    email: document.getElementById('lf-email').value.trim() || null,
+    rating: parseFloat(document.getElementById('lf-rating').value),
+    reviewCount: parseInt(document.getElementById('lf-reviews').value),
+    recentReviewCount: parseInt(document.getElementById('lf-recent').value),
+    photoCount: parseInt(document.getElementById('lf-photos').value),
+    hasPhone: document.getElementById('lf-hasPhone').checked,
+    hasEmail: document.getElementById('lf-hasEmail').checked,
+    hasWhatsapp: document.getElementById('lf-hasWA').checked,
+    websiteOnGoogleMaps: document.getElementById('lf-siteGM').checked,
+    websiteFoundExternally: document.getElementById('lf-siteExt').checked,
+    poorWebsite: document.getElementById('lf-poorSite').checked,
+    competitorsHaveWebsites: document.getElementById('lf-competitors').checked,
+    status: document.getElementById('lf-status').value,
+  };
+  if (!payload.businessName || !payload.category || !payload.city) {
+    return toast('Name, category and city are required', 'error');
+  }
+  try {
+    if (editingLeadId) {
+      await api(`/admin/leads/${editingLeadId}`, { method: 'PUT', body: payload });
+      toast('Lead updated ✓', 'success');
+    } else {
+      await api('/admin/leads', { method: 'POST', body: payload });
+      toast('Lead created ✓', 'success');
+    }
+    closeLeadModal();
+    loadLeads();
+  } catch (e) { toast('Save failed: ' + e.message, 'error'); }
+});
+
+// ── Pagination ─────────────────────────────────────────────────────────────────
+function renderPager(pages, current, view) {
+  if (pages <= 1) return '';
+  const btns = Array.from({ length: Math.min(pages, 10) }, (_, i) => i + 1)
+    .map(p => `<button class="pager-btn ${p===current?'active':''}" onclick="goPage(${p},'${view}')">${p}</button>`)
+    .join('');
+  return `<div class="pager">${btns}<div class="pager-info">Page ${current} of ${pages}</div></div>`;
+}
+
+function goPage(p, view) {
+  if (view === 'leads') { leadsPage = p; loadLeads(); }
+  else if (view === 'orders') { ordersPage = p; loadOrders(); }
+}
+
+// ── Toast ─────────────────────────────────────────────────────────────────────
+function toast(msg, type = '') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = `toast show ${type}`;
+  setTimeout(() => { el.className = 'toast'; }, 3000);
+}
+
+// Export needs admin key in header not query; patch for now:
+window.doExport = function(format) {
+  const tier = document.getElementById('exp-tier').value;
+  const industry = document.getElementById('exp-industry').value;
+  const params = new URLSearchParams({ format });
+  if (tier) params.set('tier', tier);
+  if (industry) params.set('industry', industry);
+  // Use a form trick to send the admin key as a header isn't possible for file downloads
+  // This approach opens in a new tab — admin key stored in sessionStorage is available
+  // For production: generate a signed download token via API first
+  const url = `/api/admin/export?${params}`;
+  fetch(url, { headers: { 'x-admin-key': adminKey } })
+    .then(r => r.blob())
+    .then(blob => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `leads-export.${format === 'excel' ? 'xlsx' : 'csv'}`;
+      a.click();
+    });
+};
+</script>
+</body>
+</html>

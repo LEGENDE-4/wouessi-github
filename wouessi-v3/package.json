@@ -1,0 +1,31 @@
+{
+  "name": "wouessi-prospects",
+  "version": "3.0.0",
+  "description": "Wouessi Prospects™ — B2B Lead Intelligence & Marketplace Platform",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "node src/seed.js",
+    "setup": "npm install && prisma generate && prisma db push && node src/seed.js",
+    "setup:migrate": "npm install && prisma generate && prisma migrate deploy && node src/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "stripe": "^16.12.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7",
+    "prisma": "^5.22.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

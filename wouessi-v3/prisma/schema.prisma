@@ -1,0 +1,169 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── Auth ──────────────────────────────────────────────────────────────────────
+
+model User {
+  id                String    @id @default(cuid())
+  email             String    @unique
+  passwordHash      String
+  name              String?
+  role              Role      @default(USER)
+  plan              Plan      @default(FREE)
+  stripeCustomerId  String?   @unique
+  stripeSubId       String?   @unique
+  planExpiresAt     DateTime?
+  emailVerified     Boolean   @default(false)
+  verifyToken       String?
+  resetToken        String?
+  resetTokenExpiry  DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  orders            Order[]
+  sessions          Session[]
+
+  @@index([email])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique @default(cuid())
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Plan {
+  FREE
+  PRO
+  AGENCY
+}
+
+// ── Leads ─────────────────────────────────────────────────────────────────────
+
+model Lead {
+  id                      String      @id @default(cuid())
+  businessName            String
+  category                String
+  industry                String      @default("other")
+  city                    String
+  country                 String      @default("CA")
+  phone                   String?
+  email                   String?
+  website                 String?
+  rating                  Float       @default(0)
+  reviewCount             Int         @default(0)
+  recentReviewCount       Int         @default(0)
+  photoCount              Int         @default(0)
+  hasPhone                Boolean     @default(false)
+  hasEmail                Boolean     @default(false)
+  hasWhatsapp             Boolean     @default(false)
+  websiteOnGoogleMaps     Boolean     @default(false)
+  websiteFoundExternally  Boolean     @default(false)
+  poorWebsite             Boolean     @default(false)
+  competitorsHaveWebsites Boolean     @default(false)
+  wps                     Int         @default(0)
+  tier                    Tier        @default(C)
+  conversionPct           Float       @default(0)
+  pricePerLead            Float       @default(1.5)
+  auditFindings           String[]
+  outreachHook            String?
+  status                  LeadStatus  @default(AVAILABLE)
+  createdAt               DateTime    @default(now())
+  updatedAt               DateTime    @updatedAt
+  orderLeads              OrderLead[]
+
+  @@index([tier, status])
+  @@index([industry, status])
+  @@index([wps])
+}
+
+enum Tier {
+  APLUS
+  A
+  B
+  C
+}
+
+enum LeadStatus {
+  AVAILABLE
+  SOLD
+  RESERVED
+  ARCHIVED
+}
+
+// ── Packs & Orders ────────────────────────────────────────────────────────────
+
+model Pack {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  description  String?
+  leadCount    Int
+  minTier      Tier     @default(C)
+  aplusPct     Int      @default(0)
+  price        Float
+  active       Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  orders       Order[]
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  userId          String?
+  user            User?       @relation(fields: [userId], references: [id])
+  packId          String?
+  pack            Pack?       @relation(fields: [packId], references: [id])
+  guestEmail      String?
+  guestName       String?
+  amount          Float
+  currency        String      @default("USD")
+  status          OrderStatus @default(PENDING)
+  paymentProvider String?
+  paymentId       String?
+  downloadToken   String?     @unique @default(cuid())
+  downloadCount   Int         @default(0)
+  maxDownloads    Int         @default(5)
+  deliveredAt     DateTime?
+  expiresAt       DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  leads           OrderLead[]
+
+  @@index([status])
+  @@index([downloadToken])
+  @@index([userId])
+}
+
+model OrderLead {
+  id      String @id @default(cuid())
+  orderId String
+  leadId  String
+  order   Order  @relation(fields: [orderId], references: [id])
+  lead    Lead   @relation(fields: [leadId], references: [id])
+
+  @@unique([orderId, leadId])
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  DELIVERED
+  REFUNDED
+  FAILED
+}
